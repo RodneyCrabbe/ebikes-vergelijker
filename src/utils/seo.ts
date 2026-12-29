@@ -128,16 +128,18 @@ export class SEOOptimizer {
       },
       description: ebike.description || `${ebike.brand} ${ebike.model_name} e-bike`,
       image: ebike.image_url ? [ebike.image_url] : [],
-      offers: {
-        '@type': 'Offer',
-        price: ebike.price || 0,
-        priceCurrency: 'EUR',
-        availability: 'https://schema.org/InStock',
-        seller: {
-          '@type': 'Organization',
-          name: this.siteName
+      ...(typeof ebike.price === 'number' && Number.isFinite(ebike.price) && ebike.price > 0 ? {
+        offers: {
+          '@type': 'Offer',
+          price: ebike.price,
+          priceCurrency: 'EUR',
+          availability: 'https://schema.org/InStock',
+          seller: {
+            '@type': 'Organization',
+            name: this.siteName
+          }
         }
-      },
+      } : {}),
       category: this.mapCategoryToSchema(ebike.category),
       additionalProperty: [
         {

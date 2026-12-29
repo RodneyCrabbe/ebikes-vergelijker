@@ -8233,7 +8233,7 @@
     "certification": "US Class 1"
   },
   {
-    "id": "550e8400-e29b-41d4-a716-446655440120",
+    "id": "tern-vektron-s10-detailed",
     "brand": "Tern",
     "model_name": "Vektron S10",
     "version": "Folding e-bike (400Wh, Bosch Performance)",
@@ -8323,7 +8323,7 @@
     "certification": "EU EPAC"
   },
   {
-    "id": "550e8400-e29b-41d4-a716-446655440121",
+    "id": "tern-gsd-s00-detailed",
     "brand": "Tern",
     "model_name": "GSD S00",
     "version": "Longtail cargo e-bike (500/1000Wh, Bosch Cargo Line)",
@@ -8414,7 +8414,7 @@
     "certification": "EU EPAC"
   },
   {
-    "id": "550e8400-e29b-41d4-a716-446655440122",
+    "id": "cube-longtail-sport-hybrid-725-detailed",
     "brand": "CUBE",
     "model_name": "Longtail Sport Hybrid 725",
     "version": "Longtail cargo e-bike (725Wh, Bosch Cargo Line Gen4)",
@@ -8505,7 +8505,7 @@
     "certification": "EU EPAC"
   },
   {
-    "id": "550e8400-e29b-41d4-a716-446655440123",
+    "id": "cowboy-4-st-detailed",
     "brand": "Cowboy",
     "model_name": "4 ST",
     "version": "Connected city e-bike (360Wh, comfort low-step)",

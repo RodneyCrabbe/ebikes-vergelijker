@@ -520,7 +520,7 @@ const getEncodedImageUrl = (imageUrl: string | undefined): string => {
               </div>
 
               <div class="mt-6 flex items-baseline">
-                <span class="text-4xl font-bold text-blue-600">€{{ ebike.price }}</span>
+                <span class="text-4xl font-bold text-blue-600">{{ ebike.price && ebike.price > 0 ? `€${ebike.price}` : 'Op aanvraag' }}</span>
                 <span v-if="ebike.old_price" class="ml-4 text-xl text-gray-400 line-through">€{{ ebike.old_price }}</span>
               </div>
 
