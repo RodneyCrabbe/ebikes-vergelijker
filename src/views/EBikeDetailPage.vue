@@ -8,6 +8,7 @@ import { useAuthStore } from '../stores/auth'
 import { eventTrackingService } from '../services/eventTrackingService'
 import { getEBikeImageUrl, encodeImageUrl } from '../utils/imagePlaceholder'
 import { useSEO } from '../composables/useSEO'
+import { resolveBikeDestination } from '../utils/bikeDestination'
 import Header from '../components/common/Header.vue'
 import Footer from '../components/common/Footer.vue'
 import MarkdownRenderer from '../components/common/MarkdownRenderer.vue'
@@ -130,9 +131,11 @@ const getExternalUrl = computed(() => {
   return externalUrls[brand]?.[model] || null
 })
 
+const externalDestination = computed(() => resolveBikeDestination(getExternalUrl.value))
+
 // Handle external link click
 const handleExternalLinkClick = () => {
-  const url = getExternalUrl.value
+  const url = externalDestination.value.url
   if (url) {
     window.open(url, '_blank', 'noopener,noreferrer')
     // Track the event
@@ -569,22 +572,21 @@ const getEncodedImageUrl = (imageUrl: string | undefined): string => {
                 <MarkdownRenderer :content="filteredDescription" />
               </div>
 
-              <!-- Action Buttons -->
-              <div class="mt-8 flex flex-col sm:flex-row gap-4">
-                <button 
+              <!-- Manufacturer information, not a verified seller offer -->
+              <div class="mt-8 space-y-3">
+                <button
+                  v-if="externalDestination.url"
+                  type="button"
                   @click="handleExternalLinkClick"
-                  class="flex-1 bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
+                  class="w-full bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
                 >
-                  <span>Bekijk Beste Deal</span>
+                  <span>{{ externalDestination.label }}</span>
                   <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
-                <button 
-                  class="flex-1 bg-white text-gray-900 border-2 border-gray-200 px-8 py-4 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition-all duration-200"
-                >
-                  Proefrit Aanvragen
-                </button>
+                <p class="text-sm text-gray-600" data-testid="destination-note">{{ externalDestination.note }}</p>
+                <p class="text-sm text-gray-600">Via deze productpagina kan je nog geen proefrit aanvragen.</p>
               </div>
             </div>
           </div>
