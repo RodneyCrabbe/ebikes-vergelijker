@@ -6,6 +6,7 @@ import { useRouter } from 'vue-router'
 import Header from '../components/common/Header.vue'
 import Footer from '../components/common/Footer.vue'
 import { encodeImageUrl } from '../utils/imagePlaceholder'
+import { getBudgetRecordReview, reviewedBikeDescription, reviewedMetricLabel } from '../data/budgetGuideEvidence'
 
 // Lazy load AI Chatbot only when needed
 const EnhancedAIChatbot = defineAsyncComponent(() => import('../components/EnhancedAIChatbot.vue'))
@@ -31,9 +32,13 @@ const goToEBikes = () => {
   router.push('/e-bikes')
 }
 
+// A reviewed metric is shown as qualified text, so it cannot win a numeric ranking.
+const comparisonValue = (bike: any, key: string) =>
+  reviewedMetricLabel(bike, key) === undefined ? bike[key] : null
+
 const getBestValue = (key: string) => {
   const values = comparisonStore.comparisonItems
-    .map(e => (e as any)[key])
+    .map(e => comparisonValue(e, key))
     .filter(v => v !== null && v !== undefined && v !== 0)
 
   if (values.length === 0) return null
@@ -49,7 +54,7 @@ const getBestValue = (key: string) => {
 
 const getWorstValue = (key: string) => {
   const values = comparisonStore.comparisonItems
-    .map(e => (e as any)[key])
+    .map(e => comparisonValue(e, key))
     .filter(v => v !== null && v !== undefined && v !== 0)
 
   if (values.length === 0) return null
@@ -189,6 +194,7 @@ const priceDifferences = computed(() => {
                     </div>
                     <div class="text-sm text-gray-500">{{ ebike.brand }}</div>
                     <div class="font-semibold">{{ ebike.model_name }}</div>
+                    <p v-if="getBudgetRecordReview(ebike)" class="text-xs text-amber-800 mt-2">{{ getBudgetRecordReview(ebike)?.status }}</p>
                     <button
                       @click="comparisonStore.removeFromComparison(ebike.id)"
                       class="text-red-500 text-sm mt-2 hover:underline"
@@ -213,18 +219,19 @@ const priceDifferences = computed(() => {
                   :key="ebike.id"
                   class="p-4 text-center relative"
                   :class="{
-                    'bg-green-50': (ebike as any)[spec.key] === getBestValue(spec.key) && getBestValue(spec.key) !== null,
-                    'bg-red-50': (ebike as any)[spec.key] === getWorstValue(spec.key) && getWorstValue(spec.key) !== null && comparisonStore.comparisonItems.length > 2
+                    'bg-green-50': comparisonValue(ebike, spec.key) === getBestValue(spec.key) && getBestValue(spec.key) !== null,
+                    'bg-red-50': comparisonValue(ebike, spec.key) === getWorstValue(spec.key) && getWorstValue(spec.key) !== null && comparisonStore.comparisonItems.length > 2
                   }"
                 >
                   <div class="flex flex-col items-center gap-1">
-                    <template v-if="(ebike as any)[spec.key]">
-                      <span :class="{'font-bold': (ebike as any)[spec.key] === getBestValue(spec.key)}">
+                    <span v-if="reviewedMetricLabel(ebike, spec.key)" class="text-sm text-gray-700">{{ reviewedMetricLabel(ebike, spec.key) }}</span>
+                    <template v-else-if="(ebike as any)[spec.key]">
+                      <span :class="{'font-bold': comparisonValue(ebike, spec.key) === getBestValue(spec.key)}">
                         {{ spec.format((ebike as any)[spec.key]) }}
                       </span>
 
                       <!-- Best indicator -->
-                      <span v-if="(ebike as any)[spec.key] === getBestValue(spec.key) && getBestValue(spec.key) !== null" class="text-xs text-green-600 font-semibold">
+                      <span v-if="comparisonValue(ebike, spec.key) === getBestValue(spec.key) && getBestValue(spec.key) !== null" class="text-xs text-green-600 font-semibold">
                         🏆 Beste
                       </span>
 
@@ -250,7 +257,7 @@ const priceDifferences = computed(() => {
                   class="p-4"
                 >
                   <p class="text-sm text-gray-600 line-clamp-3">
-                    {{ ebike.description || 'Geen beschrijving beschikbaar' }}
+                    {{ reviewedBikeDescription(ebike) || 'Geen beschrijving beschikbaar' }}
                   </p>
                 </td>
               </tr>

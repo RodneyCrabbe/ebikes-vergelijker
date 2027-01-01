@@ -8,6 +8,7 @@ import { useAuthStore } from '../stores/auth'
 import { eventTrackingService } from '../services/eventTrackingService'
 import { getEBikeImageUrl, encodeImageUrl } from '../utils/imagePlaceholder'
 import { useSEO } from '../composables/useSEO'
+import { budgetReviewDate, dutchEBikeRulesUrl, getBudgetRecordReview, reviewedBikeDescription, reviewedMetricLabel } from '../data/budgetGuideEvidence'
 import Header from '../components/common/Header.vue'
 import Footer from '../components/common/Footer.vue'
 import MarkdownRenderer from '../components/common/MarkdownRenderer.vue'
@@ -22,6 +23,7 @@ const favoritesStore = useFavoritesStore()
 const authStore = useAuthStore()
 const { updateEBikeSEO } = useSEO()
 const ebike = ref<any>(null)
+const budgetReview = computed(() => getBudgetRecordReview(ebike.value))
 
 // Interactive features
 const selectedImage = ref(0)
@@ -210,7 +212,7 @@ onMounted(async () => {
 
   if (fetchedEBike) {
     ebike.value = fetchedEBike
-    updateEBikeSEO(fetchedEBike)
+    updateEBikeSEO(getBudgetRecordReview(fetchedEBike) ? { ...fetchedEBike, description: reviewedBikeDescription(fetchedEBike) } : fetchedEBike)
     // Pre-select first image if available
     if (fetchedEBike.images && fetchedEBike.images.length > 0) {
       selectedImage.value = 0
@@ -287,7 +289,7 @@ function removeSection(content: string, sectionPattern: RegExp): string {
 const filteredDescription = computed(() => {
   if (!ebike.value?.description) return ''
   
-  const description = ebike.value.description
+  const description = reviewedBikeDescription(ebike.value)
   // Normalize line endings (handle both \r\n and \n)
   let normalized = description.replace(/\r\n/g, '\n')
   
@@ -524,6 +526,14 @@ const getEncodedImageUrl = (imageUrl: string | undefined): string => {
                 <span v-if="ebike.old_price" class="ml-4 text-xl text-gray-400 line-through">€{{ ebike.old_price }}</span>
               </div>
 
+              <aside v-if="budgetReview" class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-gray-800 space-y-2">
+                <p class="font-semibold text-amber-900">{{ budgetReview.status }} · {{ budgetReviewDate }}</p>
+                <p>{{ budgetReview.reason }} De catalogusgegevens gelden niet als bevestigde Nederlandse koopaanbeveling.</p>
+                <div class="flex flex-wrap gap-x-3 gap-y-1">
+                  <a v-for="source in budgetReview.sources" :key="source.url" :href="source.url" class="text-blue-700 underline break-words">{{ source.label }}</a>
+                  <a :href="dutchEBikeRulesUrl" class="text-blue-700 underline">Nederlandse e-bikeregels</a>
+                </div>
+              </aside>
               <!-- Key Features Grid -->
               <div class="grid grid-cols-2 gap-4 mt-8">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
@@ -532,7 +542,7 @@ const getEncodedImageUrl = (imageUrl: string | undefined): string => {
                     <svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    {{ ebike.action_radius_km || ebike.action_radius_text || 'Onbekend' }}
+                    {{ reviewedMetricLabel(ebike, 'action_radius_km') || ebike.action_radius_km || ebike.action_radius_text || 'Onbekend' }}
                   </div>
                 </div>
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
@@ -559,7 +569,7 @@ const getEncodedImageUrl = (imageUrl: string | undefined): string => {
                     <svg class="w-5 h-5 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    {{ ebike.top_speed_kmh ? ebike.top_speed_kmh + ' km/u' : '25 km/u' }}
+                    {{ reviewedMetricLabel(ebike, 'top_speed_kmh') || (ebike.top_speed_kmh ? ebike.top_speed_kmh + ' km/u' : '25 km/u') }}
                   </div>
                 </div>
               </div>
@@ -707,7 +717,7 @@ const getEncodedImageUrl = (imageUrl: string | undefined): string => {
                         isEmptyValue(value) ? 'text-gray-400 italic' : ''
                       ]"
                     >
-                      {{ formatValue(value) }}
+                      {{ budgetReview?.id === 'engwe-ep2-pro-detailed' && key === 'actieradius_claim_opgave' ? budgetReview.rangeLabel : formatValue(value) }}
                     </span>
                   </div>
                 </div>
