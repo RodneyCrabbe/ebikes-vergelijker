@@ -20,7 +20,7 @@ const featuredEBikes = computed(() => ebikeStore.ebikes.slice(0, 6))
 const heroImage = ref({
   src: '/src/img/Aventon/Level2-Traditional-Glacier-02.avif',
   title: 'Vind de Perfecte E-Bike',
-  subtitle: 'Vergelijk honderden e-bikes en vind de beste deal',
+  subtitle: 'Verken de modelcatalogus en vergelijk e-bikes op je eigen wensen. Dit is een demonstratie.',
   cta: 'Ontdek E-Bikes'
 })
 
@@ -76,13 +76,13 @@ const handleAffiliateClick = async (ebike: any) => {
                 <!-- Key Features -->
                 <div class="flex flex-wrap justify-center gap-4">
                   <span class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full text-sm font-medium border border-white/30">
-                    🔍 500+ E-Bikes Vergelijken
+                    🔍 E-Bikes Vergelijken
                   </span>
                   <span class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full text-sm font-medium border border-white/30">
-                    ⭐ Echte Reviews & Ratings
+                    ⭐ Modelinformatie
                   </span>
                   <span class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full text-sm font-medium border border-white/30">
-                    🤖 AI-Powered Aanbevelingen
+                    🤖 AI-assistent (demo)
                   </span>
                 </div>
                 
@@ -128,7 +128,7 @@ const handleAffiliateClick = async (ebike: any) => {
               Waarom E-Bike Vergelijker?
             </h2>
             <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-              De modernste platform voor het vergelijken van e-bikes in Nederland
+              Een demonstratie van een Nederlandse e-bikevergelijker
             </p>
           </div>
 
@@ -142,7 +142,7 @@ const handleAffiliateClick = async (ebike: any) => {
               </div>
               <h3 class="text-2xl font-bold text-gray-900 mb-4">Uitgebreid Zoeken</h3>
               <p class="text-gray-600 leading-relaxed">
-                Filter op prijs, merk, actieradius, en meer om exact te vinden wat je zoekt met AI-assistentie.
+                Filter op prijs, merk, actieradius en meer in de beschikbare catalogus.
               </p>
             </div>
 
@@ -155,7 +155,7 @@ const handleAffiliateClick = async (ebike: any) => {
               </div>
               <h3 class="text-2xl font-bold text-gray-900 mb-4">Vergelijk tot 4 E-Bikes</h3>
               <p class="text-gray-600 leading-relaxed">
-                Bekijk specificaties naast elkaar met visual indicators voor de beste keuze.
+                Bekijk specificaties naast elkaar om je eigen keuze te maken.
               </p>
             </div>
 
@@ -166,9 +166,9 @@ const handleAffiliateClick = async (ebike: any) => {
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
                 </svg>
               </div>
-              <h3 class="text-2xl font-bold text-gray-900 mb-4">Echte Reviews</h3>
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">Modelinformatie</h3>
               <p class="text-gray-600 leading-relaxed">
-                Lees betrouwbare reviews met AI sentiment analysis van echte gebruikers.
+                Bekijk beschikbare modelgegevens. Herkomst en actualiteit zijn niet onafhankelijk geverifieerd.
               </p>
             </div>
           </div>
@@ -183,7 +183,7 @@ const handleAffiliateClick = async (ebike: any) => {
               Uitgelichte E-Bikes
             </h2>
             <p class="text-xl text-gray-600">
-              De meest populaire modellen van dit moment
+              Een selectie uit de modelcatalogus
             </p>
           </div>
 
@@ -290,20 +290,20 @@ const handleAffiliateClick = async (ebike: any) => {
         <div class="container mx-auto px-6 max-w-7xl">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div class="text-center">
-              <div class="text-4xl lg:text-5xl font-bold text-blue-600 mb-2">500+</div>
+              <div class="text-4xl lg:text-5xl font-bold text-blue-600 mb-2">Zoek</div>
               <div class="text-gray-600 font-medium">E-Bikes Vergelijken</div>
             </div>
             <div class="text-center">
-              <div class="text-4xl lg:text-5xl font-bold text-green-600 mb-2">10K+</div>
-              <div class="text-gray-600 font-medium">Tevreden Gebruikers</div>
+              <div class="text-4xl lg:text-5xl font-bold text-green-600 mb-2">Filter</div>
+              <div class="text-gray-600 font-medium">Op jouw voorkeuren</div>
             </div>
             <div class="text-center">
-              <div class="text-4xl lg:text-5xl font-bold text-purple-600 mb-2">50K+</div>
-              <div class="text-gray-600 font-medium">Reviews & Ratings</div>
+              <div class="text-4xl lg:text-5xl font-bold text-purple-600 mb-2">Vergelijk</div>
+              <div class="text-gray-600 font-medium">Specificaties</div>
             </div>
             <div class="text-center">
-              <div class="text-4xl lg:text-5xl font-bold text-orange-600 mb-2">24/7</div>
-              <div class="text-gray-600 font-medium">AI Ondersteuning</div>
+              <div class="text-4xl lg:text-5xl font-bold text-orange-600 mb-2">Demo</div>
+              <div class="text-gray-600 font-medium">Voorbeeldassistent</div>
             </div>
           </div>
         </div>
@@ -314,10 +314,10 @@ const handleAffiliateClick = async (ebike: any) => {
         <div class="container mx-auto px-6 max-w-7xl">
           <div class="text-center mb-20">
             <h2 class="text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Wat Onze Gebruikers Zeggen
+              Waar Wil Jij Op Letten?
             </h2>
             <p class="text-xl text-gray-600">
-              Echte ervaringen van e-bike liefhebbers
+              Drie voorbeelden van manieren om de vergelijker te gebruiken
             </p>
           </div>
 
@@ -329,15 +329,15 @@ const handleAffiliateClick = async (ebike: any) => {
                   J
                 </div>
                 <div class="ml-4">
-                  <div class="font-semibold text-gray-900">John Doe</div>
-                  <div class="text-gray-600 text-sm">Aventon Level.2 eigenaar</div>
+                  <div class="font-semibold text-gray-900">Woon-werkverkeer</div>
+                  <div class="text-gray-600 text-sm">Voorbeeldsituatie</div>
                 </div>
               </div>
               <div class="text-yellow-500 mb-4">
-                ⭐⭐⭐⭐⭐
+                Vergelijk op
               </div>
               <p class="text-gray-700 leading-relaxed">
-                "Fantastische service! Dankzij de vergelijker heb ik de perfecte e-bike gevonden voor mijn dagelijkse woon-werkverkeer. De AI-aanbevelingen waren spot on!"
+                Let op actieradius, zithouding en bagagemogelijkheden voor je dagelijkse route.
               </p>
             </div>
 
@@ -348,15 +348,15 @@ const handleAffiliateClick = async (ebike: any) => {
                   S
                 </div>
                 <div class="ml-4">
-                  <div class="font-semibold text-gray-900">Sarah Smith</div>
-                  <div class="text-gray-600 text-sm">Lectric XP 3.0 eigenaar</div>
+                  <div class="font-semibold text-gray-900">Compact vervoer</div>
+                  <div class="text-gray-600 text-sm">Voorbeeldsituatie</div>
                 </div>
               </div>
               <div class="text-yellow-500 mb-4">
-                ⭐⭐⭐⭐⭐
+                Vergelijk op
               </div>
               <p class="text-gray-700 leading-relaxed">
-                "De vouwbare e-bike vergelijker heeft me geholpen om de beste keuze te maken. De reviews waren super behulpzaam en de interface is gebruiksvriendelijk."
+                Bekijk gewicht en opvouwbaarheid als je een fiets wilt meenemen of opbergen.
               </p>
             </div>
 
@@ -367,15 +367,15 @@ const handleAffiliateClick = async (ebike: any) => {
                   M
                 </div>
                 <div class="ml-4">
-                  <div class="font-semibold text-gray-900">Mike Johnson</div>
-                  <div class="text-gray-600 text-sm">Trek Allant+ eigenaar</div>
+                  <div class="font-semibold text-gray-900">Langere ritten</div>
+                  <div class="text-gray-600 text-sm">Voorbeeldsituatie</div>
                 </div>
               </div>
               <div class="text-yellow-500 mb-4">
-                ⭐⭐⭐⭐⭐
+                Vergelijk op
               </div>
               <p class="text-gray-700 leading-relaxed">
-                "Uitstekende vergelijkingstool! Ik kon alle specificaties naast elkaar zien en de AI-chatbot gaf me perfecte adviezen. Zeker een aanrader!"
+                Vergelijk accu, rijbereik en uitrusting voor langere ritten. Controleer de specificaties bij de aanbieder.
               </p>
             </div>
           </div>
@@ -399,7 +399,7 @@ const handleAffiliateClick = async (ebike: any) => {
             Klaar om jouw Droomfiets te Vinden?
           </h2>
           <p class="text-xl lg:text-2xl mb-12 text-blue-100 leading-relaxed">
-            Maak een account aan en bewaar je favoriete e-bikes, vergelijkingen en ontvang persoonlijke aanbevelingen.
+            Ontdek de catalogus en verken de beschikbare functies in deze demonstratie.
           </p>
           
           <div class="flex flex-col sm:flex-row gap-6 justify-center">
