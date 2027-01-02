@@ -25,22 +25,15 @@ export const topicalPages: TopicalPage[] = [
     slug: '/beste-e-bikes/onder-1500-euro',
     title: 'Beste e-bikes onder 1500 euro',
     template: 'Budget',
-    intent: 'Prijszoekers met hoge koopbereidheid',
-    description: 'Selectie van instap- en midrange-modellen onder €1.500 met degelijke actieradius en NL-legale ondersteuning.',
+    intent: 'Koopadvies voor de Nederlandse markt',
+    description: 'Zo beoordeel je e-bikes tot € 1.500: controleer de exacte Nederlandse uitvoering, actuele nieuwprijs en opgegeven actieradius. De modelselectie is in hercontrole.',
     criteria: [
-      'Prijsplafond €1.500 voor maximale prijsspecificiteit',
-      'Minimaal 60 km praktische actieradius',
-      'Bekende merken en EU-legale ondersteuning (25 km/u)'
+      'Actuele Nederlandse nieuwprijs tot € 1.500',
+      'Bereik per ondersteuningsstand en testomstandigheden',
+      'Exacte reguliere Nederlandse e-bike-uitvoering controleren'
     ],
-    ebikeIds: [
-      '550e8400-e29b-41d4-a716-446655440001', // Lectric XP 3.0
-      '550e8400-e29b-41d4-a716-446655440002', // Aventon Level.2
-      '550e8400-e29b-41d4-a716-446655440003', // RadRunner 2
-      'fiido-m1-pro-detailed',
-      'engwe-ep2-pro-detailed',
-      '550e8400-e29b-41d4-a716-446655440116', // Aventon Soltera 2
-      '550e8400-e29b-41d4-a716-446655440124' // SUPER73 ZX (EU)
-    ]
+    // Only catalog variants with documented Dutch-market evidence belong here.
+    ebikeIds: []
   },
   {
     slug: '/e-bikes-voor/ouderen/lage-instap',

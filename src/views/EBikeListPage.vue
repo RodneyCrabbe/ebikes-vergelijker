@@ -8,6 +8,8 @@ import { useAuthStore } from '../stores/auth'
 import type { EBikeFilters } from '../types/ebike'
 import { getEBikeImageUrl } from '../utils/imagePlaceholder'
 import { topicalPages, getTopicalPageBySlug } from '../data/topicalPages'
+import { budgetGuideSlug, getBudgetRecordReview, reviewedMetricLabel } from '../data/budgetGuideEvidence'
+import BudgetGuideReview from '../components/BudgetGuideReview.vue'
 import { useDebounce } from '../composables/useDebounce'
 import Header from '../components/common/Header.vue'
 import Footer from '../components/common/Footer.vue'
@@ -95,10 +97,13 @@ const route = useRoute()
 const router = useRouter()
 
 const topicalPage = computed(() => {
+  if (route.path === budgetGuideSlug) return getTopicalPageBySlug(budgetGuideSlug) || null
   const metaSlug = route.meta?.topicalSlug as string | undefined
   const querySlug = (route.query.topical as string) || metaSlug
   return getTopicalPageBySlug(querySlug || route.path) || null
 })
+
+const isBudgetGuide = computed(() => topicalPage.value?.slug === budgetGuideSlug)
 
 const topicalIdSet = computed(() => {
   if (!topicalPage.value) return null
@@ -110,6 +115,11 @@ const topicalDescription = computed(() => topicalPage.value?.description ?? 'Vin
 const topicalIntent = computed(() => topicalPage.value?.intent)
 const topicalFaqs = computed(() => {
   if (!topicalPage.value) return []
+  if (isBudgetGuide.value) return [
+    { question: 'Welke modellen zijn geverifieerd voor de budgetgids?', answer: 'De eerdere zeven catalogusmodellen worden niet als koopselectie aanbevolen zolang de exacte Nederlandse variant en actuele nieuwprijs niet zijn bevestigd. Het prijsvoorbeeld is uitsluitend bedoeld voor verdere oriëntatie.' },
+    { question: 'Hoeveel actieradius heb ik nodig?', answer: 'Kijk naar je langste rit en reserve voor kou, wind, hellingen en belading. Opgegeven bereik in een zuinige stand is geen gegarandeerd praktijkminimum.' },
+    { question: 'Is 25 km/u en 250 W voldoende als bewijs?', answer: 'Nee. Controleer ook de ondersteuning tijdens het trappen, de functie van een eventuele gashendel en de documentatie van de exacte geleverde uitvoering.' }
+  ]
 
   return [
     {
@@ -665,6 +675,8 @@ onMounted(async () => {
           </div>
         </div>
 
+        <BudgetGuideReview v-if="isBudgetGuide" />
+        <template v-if="!isBudgetGuide || topicalPage?.ebikeIds.length">
         <!-- Mobile Filter Status and View Toggle -->
         <div class="mb-6 flex flex-col lg:flex-row gap-4 items-center justify-between px-6">
           <!-- Mobile Filter Status -->
@@ -1152,15 +1164,18 @@ onMounted(async () => {
                     {{ ebike.model_name }}
                   </h3>
 
+                  <p v-if="getBudgetRecordReview(ebike)" class="mb-2 text-xs font-semibold text-amber-800">
+                    {{ getBudgetRecordReview(ebike)?.status }}
+                  </p>
                   <!-- Features -->
                   <div class="space-y-1.5 mb-3">
-                    <div v-if="ebike.action_radius_km" class="flex items-center text-gray-700 text-xs">
+                    <div v-if="ebike.action_radius_km || reviewedMetricLabel(ebike, 'action_radius_km')" class="flex items-center text-gray-700 text-xs">
                       <div class="w-6 h-6 rounded-lg bg-blue-100 flex items-center justify-center mr-1.5">
                         <svg class="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                       </svg>
                     </div>
-                      <span class="font-medium">{{ ebike.action_radius_km }}km bereik</span>
+                      <span class="font-medium">{{ reviewedMetricLabel(ebike, 'action_radius_km') || `${ebike.action_radius_km}km bereik` }}</span>
                     </div>
                     <div v-if="ebike.battery_capacity" class="flex items-center text-gray-700 text-xs">
                       <div class="w-6 h-6 rounded-lg bg-green-100 flex items-center justify-center mr-1.5">
@@ -1170,13 +1185,13 @@ onMounted(async () => {
                     </div>
                       <span class="font-medium">{{ ebike.battery_capacity }}Wh accu</span>
                     </div>
-                    <div v-if="ebike.top_speed_kmh" class="flex items-center text-gray-700 text-xs">
+                    <div v-if="ebike.top_speed_kmh || reviewedMetricLabel(ebike, 'top_speed_kmh')" class="flex items-center text-gray-700 text-xs">
                       <div class="w-6 h-6 rounded-lg bg-purple-100 flex items-center justify-center mr-1.5">
                         <svg class="w-3 h-3 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                       </svg>
                       </div>
-                      <span class="font-medium">{{ ebike.top_speed_kmh }}km/h topsnelheid</span>
+                      <span class="font-medium">{{ reviewedMetricLabel(ebike, 'top_speed_kmh') || `${ebike.top_speed_kmh}km/h topsnelheid` }}</span>
                     </div>
                     <div v-if="ebike.bike_type" class="flex items-center text-gray-700 text-xs">
                       <div class="w-6 h-6 rounded-lg bg-orange-100 flex items-center justify-center mr-1.5">
@@ -1224,6 +1239,8 @@ onMounted(async () => {
           </div>
         </div>
 
+        </template>
+
         <section
           v-if="topicalPage"
           class="mx-6 lg:mx-8 mt-10 mb-8 rounded-2xl bg-white p-6 shadow-sm border border-gray-100"
@@ -1236,7 +1253,9 @@ onMounted(async () => {
                 Waar let je op bij {{ topicalTitle.toLowerCase() }}?
               </h2>
               <p class="mt-3 text-gray-600">
-                Gebruik deze selectie als startpunt en vergelijk daarna de specificaties die voor jouw ritten het zwaarst wegen.
+                {{ isBudgetGuide
+                  ? 'Controleer eerst de uitvoering en actuele prijs; vergelijk daarna bereik, comfort en service voor jouw ritten.'
+                  : 'Gebruik deze selectie als startpunt en vergelijk daarna de specificaties die voor jouw ritten het zwaarst wegen.' }}
               </p>
             </div>
             <div class="space-y-4">
@@ -1254,7 +1273,7 @@ onMounted(async () => {
 
         <!-- Mobile Filter Modal -->
         <Transition name="slide-up">
-          <div v-if="showMobileFilters" class="fixed inset-0 z-50 lg:hidden">
+          <div v-if="showMobileFilters && (!isBudgetGuide || topicalPage?.ebikeIds.length)" class="fixed inset-0 z-50 lg:hidden">
             <!-- Backdrop -->
             <div
               class="fixed inset-0 bg-black/50 backdrop-blur-sm"
