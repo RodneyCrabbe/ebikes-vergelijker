@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 import { topicalPages } from '../data/topicalPages'
+import { replaceLegacyBookmark } from './legacyBookmark'
 
 const topicalRoutes: RouteRecordRaw[] = topicalPages.map(page => ({
   path: page.slug,
@@ -72,6 +73,11 @@ const routes: RouteRecordRaw[] = [
   },
   ...topicalRoutes,
 ]
+
+// Normalize old public bookmarks before createWebHistory reads the location.
+if (typeof window !== 'undefined') {
+  replaceLegacyBookmark(window.location, window.history, topicalPages.map(page => page.slug))
+}
 
 const router = createRouter({
   history: createWebHistory(),
