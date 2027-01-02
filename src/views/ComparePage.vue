@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, defineAsyncComponent } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useComparisonStore } from '../stores/comparison'
-import { useAuthStore } from '../stores/auth'
 import { useRouter } from 'vue-router'
 import Header from '../components/common/Header.vue'
 import Footer from '../components/common/Footer.vue'
@@ -12,13 +11,7 @@ import { getBudgetRecordReview, reviewedBikeDescription, reviewedMetricLabel } f
 const EnhancedAIChatbot = defineAsyncComponent(() => import('../components/EnhancedAIChatbot.vue'))
 
 const comparisonStore = useComparisonStore()
-const authStore = useAuthStore()
 const router = useRouter()
-
-const showSaveModal = ref(false)
-const comparisonName = ref('')
-const saveSuccess = ref(false)
-const saveError = ref('')
 
 const specifications = [
   { key: 'price', label: 'Prijs', format: (val: number) => `€${val.toLocaleString()}`, better: 'lower' },
@@ -66,41 +59,6 @@ const getWorstValue = (key: string) => {
   }
 
   return null
-}
-
-const openSaveModal = () => {
-  if (!authStore.user) {
-    alert('Log in om vergelijkingen op te slaan')
-    router.push('/login')
-    return
-  }
-  showSaveModal.value = true
-  saveSuccess.value = false
-  saveError.value = ''
-}
-
-const saveCurrentComparison = async () => {
-  if (!authStore.user) return
-
-  try {
-    const ebikeIds = comparisonStore.comparisonItems.map(e => e.id)
-
-    await comparisonStore.saveComparison(
-      {
-        name: comparisonName.value || `Vergelijking ${new Date().toLocaleDateString()}`,
-        ebike_ids: ebikeIds,
-      },
-      authStore.user.id
-    )
-
-    saveSuccess.value = true
-    setTimeout(() => {
-      showSaveModal.value = false
-      comparisonName.value = ''
-    }, 2000)
-  } catch (e) {
-    saveError.value = 'Opslaan mislukt. Probeer opnieuw.'
-  }
 }
 
 // Calculate price differences
@@ -157,12 +115,6 @@ const priceDifferences = computed(() => {
             </button>
           </div>
           <div class="flex gap-2">
-      <button
-        @click="openSaveModal"
-        class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition-colors border-2 border-green-600"
-      >
-        💾 Opslaan
-      </button>
             <button
               @click="goToEBikes"
               class="bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-gray-400 transition-colors border-2 border-gray-400"
@@ -170,6 +122,9 @@ const priceDifferences = computed(() => {
               + Meer Toevoegen
             </button>
           </div>
+          <p class="basis-full text-sm text-gray-600">
+            Je vergelijking is tijdelijk. Je selectie wordt niet opgeslagen en verdwijnt wanneer je de pagina vernieuwt.
+          </p>
         </div>
 
         <div class="bg-white rounded-lg shadow-lg overflow-x-auto">
@@ -297,61 +252,6 @@ const priceDifferences = computed(() => {
         </div>
       </div>
 
-      <!-- Save Comparison Modal -->
-      <div
-        v-if="showSaveModal"
-        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-        @click.self="showSaveModal = false"
-      >
-        <div class="bg-white rounded-lg p-6 max-w-md w-full">
-          <h3 class="text-2xl font-bold mb-4">Vergelijking Opslaan</h3>
-
-          <div v-if="saveSuccess" class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-4">
-            ✓ Vergelijking succesvol opgeslagen!
-          </div>
-
-          <div v-if="saveError" class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mb-4">
-            {{ saveError }}
-          </div>
-
-          <div class="mb-4">
-            <label class="block text-sm font-medium mb-2">Naam (optioneel)</label>
-            <input
-              v-model="comparisonName"
-              type="text"
-              class="w-full border rounded-lg px-4 py-2"
-              placeholder="Mijn e-bike vergelijking"
-              @keyup.enter="saveCurrentComparison"
-            />
-          </div>
-
-          <div class="mb-4 p-3 bg-gray-50 rounded-lg">
-            <p class="text-sm text-gray-600 mb-2">Je vergelijkt:</p>
-            <ul class="text-sm space-y-1">
-              <li v-for="ebike in comparisonStore.comparisonItems" :key="ebike.id" class="flex items-center gap-2">
-                <span class="text-accent">•</span>
-                <span>{{ ebike.brand }} {{ ebike.model_name }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="flex gap-3">
-            <button
-              @click="saveCurrentComparison"
-              class="flex-1 bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition-colors"
-              :disabled="comparisonStore.loading || saveSuccess"
-            >
-              {{ comparisonStore.loading ? 'Opslaan...' : 'Opslaan' }}
-            </button>
-            <button
-              @click="showSaveModal = false"
-              class="flex-1 bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
-            >
-              Annuleren
-            </button>
-          </div>
-        </div>
-      </div>
     </main>
 
     <Footer />

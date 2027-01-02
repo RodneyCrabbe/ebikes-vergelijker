@@ -43,26 +43,6 @@ export const useComparisonStore = defineStore('comparison', () => {
     return comparisonItems.value.some(e => e.id === ebikeId)
   }
 
-  async function saveComparison(comparisonData: { name: string; ebike_ids: string[] }, userId: string) {
-    loading.value = true
-    error.value = null
-    
-    try {
-      // Simulate API call for saving comparison
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
-      // In a real app, this would save to a database
-      console.log('Saving comparison:', comparisonData, 'for user:', userId)
-      
-      return { success: true, id: Date.now().toString() }
-    } catch (e) {
-      error.value = e instanceof Error ? e.message : 'Failed to save comparison'
-      throw e
-    } finally {
-      loading.value = false
-    }
-  }
-
   return {
     comparisonItems,
     loading,
@@ -72,7 +52,6 @@ export const useComparisonStore = defineStore('comparison', () => {
     addToComparison,
     removeFromComparison,
     clearComparison,
-    isInComparison,
-    saveComparison
+    isInComparison
   }
 })
