@@ -49,7 +49,7 @@ onMounted(() => {
                 to="/contact"
                 class="btn-glass px-8 py-3 text-base"
               >
-                Neem Contact Op
+                Contactinformatie
               </RouterLink>
             </div>
           </div>
@@ -365,7 +365,7 @@ onMounted(() => {
                 to="/contact"
                 class="btn-glass px-8 py-4 text-base"
               >
-                Neem Contact Op
+                Contactinformatie
               </RouterLink>
             </div>
           </div>

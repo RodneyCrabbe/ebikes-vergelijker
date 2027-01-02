@@ -60,6 +60,7 @@ export function useSEO() {
     if (path === '/reviews') return 'reviews'
     if (path === '/community') return 'community'
     if (path === '/over-ons') return 'about'
+    if (path === '/afspraak') return 'appointments'
     if (path === '/contact') return 'contact'
     return 'home'
   }

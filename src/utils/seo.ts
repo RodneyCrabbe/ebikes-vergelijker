@@ -318,9 +318,15 @@ Disallow: /dealer/`
         keywords: ['over e-bikes vergelijker', 'e-bike koopadvies', 'elektrische fiets hulp'],
         type: 'website'
       },
+      appointments: {
+        title: 'Proefrit zoeken',
+        description: 'Bekijk officiële merkpagina’s voor proefritten. E-bikes Vergelijker verwerkt zelf geen afspraakaanvragen.',
+        keywords: ['e-bike proefrit', 'elektrische fiets proefrit'],
+        type: 'website'
+      },
       contact: {
-        title: 'Contact',
-        description: 'Neem contact op met E-bikes Vergelijker voor vragen over elektrische fietsen, vergelijkingen of het platform.',
+        title: 'Contactinformatie',
+        description: 'Er is momenteel geen contactformulier op E-bikes Vergelijker. Bekijk de catalogus of zoek een proefrit rechtstreeks bij een merk.',
         keywords: ['contact e-bikes vergelijker', 'e-bike vragen'],
         type: 'website'
       },
