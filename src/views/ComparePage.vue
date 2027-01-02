@@ -24,7 +24,7 @@ const specifications = [
   { key: 'price', label: 'Prijs', format: (val: number) => `€${val.toLocaleString()}`, better: 'lower' },
   { key: 'action_radius_km', label: 'Bereik', format: (val: number) => `~${val} km`, better: 'higher' },
   { key: 'battery_capacity', label: 'Batterij', format: (val: number) => `${val} Wh`, better: 'higher' },
-  { key: 'top_speed_kmh', label: 'Topsnelheid', format: (val: number) => `${val} km/h`, better: 'higher' },
+  { key: 'top_speed_kmh', label: 'Topsnelheid', format: (val: number) => `${val} km/h`, better: 'none' },
   { key: 'build_date', label: 'Bouwjaar', format: (val: string) => val, better: 'none' },
 ]
 
@@ -45,7 +45,7 @@ const getBestValue = (key: string) => {
 
   if (key === 'price') {
     return Math.min(...values)
-  } else if (['action_radius_km', 'battery_capacity', 'top_speed_kmh'].includes(key)) {
+  } else if (['action_radius_km', 'battery_capacity'].includes(key)) {
     return Math.max(...values)
   }
 
@@ -61,7 +61,7 @@ const getWorstValue = (key: string) => {
 
   if (key === 'price') {
     return Math.max(...values)
-  } else if (['action_radius_km', 'battery_capacity', 'top_speed_kmh'].includes(key)) {
+  } else if (['action_radius_km', 'battery_capacity'].includes(key)) {
     return Math.min(...values)
   }
 
@@ -213,6 +213,7 @@ const priceDifferences = computed(() => {
               >
                 <td class="p-4 font-medium sticky left-0 bg-white border-r">
                   {{ spec.label }}
+                  <span v-if="spec.key === 'top_speed_kmh'" class="block text-xs text-gray-600 font-normal">Ter informatie</span>
                 </td>
                 <td
                   v-for="ebike in comparisonStore.comparisonItems"
